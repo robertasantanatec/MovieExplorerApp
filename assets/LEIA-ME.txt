@@ -1,0 +1,131 @@
+# 📁 Pasta Assets - Movie Explorer App
+
+Esta pasta deve conter os ícones e imagens do aplicativo Expo.
+
+## 🎨 Arquivos Necessários
+
+O Expo precisa dos seguintes arquivos de imagem:
+
+1. **icon.png** (1024x1024px)
+   - Ícone principal do app
+   - Formato: PNG com fundo transparente ou sólido
+   - Usado para: Tela inicial, loja de apps
+
+2. **splash.png** (1284x2778px para iPhone, ou proporcional)
+   - Tela de splash/loading
+   - Formato: PNG
+   - Cor de fundo definida em app.json
+
+3. **adaptive-icon.png** (1024x1024px) - Somente Android
+   - Ícone adaptativo para Android
+   - Formato: PNG com camada de foreground
+
+4. **favicon.png** (48x48px ou maior)
+   - Favicon para versão web
+   - Formato: PNG
+
+## 🚀 Como Criar os Assets
+
+### Opção 1: Usar Ferramentas Online (Recomendado)
+- **Icon Generator**: https://icon.kitchen/
+- **Expo Icon Generator**: https://easyappicon.com/
+- Faça upload de uma imagem 1024x1024 e gere todos os tamanhos
+
+### Opção 2: Criar Manualmente
+Use qualquer editor de imagens (Photoshop, GIMP, Figma, Canva):
+
+1. **icon.png**: 1024x1024px
+   - Pode ser uma imagem de filme (🎬) ou logo personalizado
+   - Mantenha margens de ~10% nas bordas
+
+2. **splash.png**: 
+   - Mínimo: 1284x2778px (iPhone)
+   - Recomendado: 2048x2732px (universal)
+   - Centro da imagem deve ter o logo/ícone principal
+   - Fundo sólido (cor definida em app.json: #6200ee)
+
+3. **adaptive-icon.png**: 1024x1024px
+   - Similar ao icon.png
+   - Use apenas a parte principal (foreground)
+
+4. **favicon.png**: 48x48px
+   - Versão pequena do ícone
+
+### Opção 3: Usar Placeholders Temporários
+Enquanto não tem os ícones customizados, você pode:
+
+1. Criar imagens simples com texto
+2. Usar ícones de https://unsplash.com/ 
+3. Gerar com https://placeholder.com/
+
+## 📝 Exemplo de Comandos (ImageMagick)
+
+Se você tem ImageMagick instalado:
+
+```bash
+# Criar icon.png simples (fundo roxo com texto)
+convert -size 1024x1024 xc:#6200ee -gravity center \
+  -pointsize 200 -fill white -annotate +0+0 "🎬" \
+  icon.png
+
+# Criar splash.png
+convert -size 2048x2732 xc:#6200ee -gravity center \
+  -pointsize 300 -fill white -annotate +0+0 "Movie\nExplorer" \
+  splash.png
+
+# Redimensionar para adaptive-icon.png
+cp icon.png adaptive-icon.png
+
+# Criar favicon.png
+convert icon.png -resize 48x48 favicon.png
+```
+
+## 🎯 Estrutura Final
+
+```
+assets/
+├── icon.png           (1024x1024)
+├── splash.png         (2048x2732)
+├── adaptive-icon.png  (1024x1024)
+└── favicon.png        (48x48)
+```
+
+## ⚡ Quick Fix
+
+Se você só quer testar o app rapidamente sem criar ícones:
+
+1. Baixe ícones placeholder de: https://via.placeholder.com/1024/6200ee/ffffff?text=Movie
+2. Renomeie para os nomes corretos
+3. Ou comente as linhas de ícone no app.json temporariamente
+
+## 🔗 Recursos Úteis
+
+- [Expo Assets Guide](https://docs.expo.dev/guides/assets/)
+- [App Icon Generator](https://icon.kitchen/)
+- [Splash Screen Generator](https://www.appicon.co/)
+- [Canva - Design Grátis](https://www.canva.com/)
+- [Figma - Design Grátis](https://www.figma.com/)
+
+## ⚠️ Importante
+
+- **Não use imagens protegidas por direitos autorais**
+- Crie ou use imagens livres de https://unsplash.com/ ou https://pexels.com/
+- Para produção, contrate um designer ou use ferramentas profissionais
+
+## 💡 Sugestões de Tema
+
+Para um app de filmes, você pode usar:
+- 🎬 Ícone de claquete
+- 🎥 Ícone de câmera
+- 🍿 Ícone de pipoca
+- 🎞️ Ícone de película
+- 🌟 Estrela (ratings)
+
+Cores sugeridas:
+- Primária: #6200ee (Roxo) - Já configurado
+- Secundária: #03dac6 (Ciano)
+- Fundo: #1a1a1a (Preto/Dark) ou #ffffff (Branco)
+
+---
+
+**Nota**: O app funcionará mesmo sem esses arquivos durante o desenvolvimento com Expo Go, mas são necessários para build de produção.
